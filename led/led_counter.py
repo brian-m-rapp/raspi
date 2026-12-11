@@ -30,11 +30,12 @@ class LED:
                 GPIO.cleanup()
                 break
 
+
 GPIO.cleanup()              # reset GPIO board
 GPIO.setmode(GPIO.BOARD)    # use GPIO pin numbers for addressing
+GPIO.setwarnings(False)     # disable warnings if cleanup is call before any pins have been configured
 
 digits = 5
-#led_pins = {0:11, 1:12, 2:13, 3:15, 4:16}
 led_pins = {0:16, 1:15, 2:13, 3:12, 4:11}
 
 # Initialize each led
