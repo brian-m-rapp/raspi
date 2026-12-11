@@ -9,7 +9,7 @@ GPIO.setup(led_pins, GPIO.OUT)  # Initialize the output pins
 
 for value in range(32):
     bits = [((value >> b)) & 1 for b in range(len(led_pins))]   # create a list containing the 5 bit values
-    print(f'({value}): {value:05b}')
+    print(f'({value}): {bits}')
     GPIO.output(led_pins, bits)
     time.sleep(0.5)
 
