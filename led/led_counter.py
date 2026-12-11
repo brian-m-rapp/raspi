@@ -35,7 +35,6 @@ GPIO.cleanup()              # reset GPIO board
 GPIO.setmode(GPIO.BOARD)    # use GPIO pin numbers for addressing
 GPIO.setwarnings(False)     # disable warnings if cleanup is call before any pins have been configured
 
-digits = 5
 led_pins = {0:16, 1:15, 2:13, 3:12, 4:11}
 
 # Initialize each led
@@ -52,7 +51,7 @@ value = 0
 for i in range(32):
     # display the current value on the LEDs
     print(f'Value: {value}')
-    for b in range(digits):
+    for b in range(len(led_pins)):
         digit_val = value & (1 << b)
         leds[b].set_state(digit_val)
 
